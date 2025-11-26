@@ -1,0 +1,112 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2024-03-15T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2024-03-15T13:00:00Z"
+    }
+  ])
+  field_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Demo Field 1",
+      locationDescription: "Example location",
+      sizeAcres: 10.5,
+      createdAt: "2024-03-15T14:00:00Z"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Demo Field 2",
+      locationDescription: "Another example location",
+      sizeAcres: 5.2,
+      createdAt: "2024-03-15T15:00:00Z"
+    }
+  ])
+  cropType_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Wheat",
+      expectedGrowthDurationDays: 120,
+      createdAt: "2024-03-15T16:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Corn",
+      expectedGrowthDurationDays: 150,
+      createdAt: "2024-03-15T17:00:00Z"
+    }
+  ])
+  equipment_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Tractor 1",
+      type: "Tractor",
+      purchaseDate: "2023-01-01",
+      createdAt: "2024-03-15T18:00:00Z"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Harvester 1",
+      type: "Harvester",
+      purchaseDate: "2022-05-15",
+      createdAt: "2024-03-15T19:00:00Z"
+    }
+  ])
+  cropInstance_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      fieldId: "650e8400-e29b-41d4-a716-446655440000",
+      cropTypeId: "750e8400-e29b-41d4-a716-446655440000",
+      plantingDate: "2024-04-01",
+      expectedHarvestDate: "2024-08-01",
+      status: "Planted",
+      createdAt: "2024-03-15T20:00:00Z"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      fieldId: "650e8400-e29b-41d4-a716-446655440001",
+      cropTypeId: "750e8400-e29b-41d4-a716-446655440001",
+      plantingDate: "2024-05-01",
+      expectedHarvestDate: "2024-09-01",
+      status: "Planted",
+      createdAt: "2024-03-15T21:00:00Z"
+    }
+  ])
+  task_insertMany(data: [
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440000",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      description: "Plowing Field 1",
+      priority: "High",
+      status: "In Progress",
+      dueDate: "2024-03-22",
+      createdAt: "2024-03-15T22:00:00Z",
+      fieldId: "650e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      id: "a50e8400-e29b-41d4-a716-446655440001",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      description: "Harvesting Corn",
+      priority: "Medium",
+      status: "To Do",
+      dueDate: "2024-09-05",
+      createdAt: "2024-03-15T23:00:00Z",
+      fieldId: "650e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+}

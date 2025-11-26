@@ -1,0 +1,62 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  farmName: String
+  photoUrl: String
+}
+
+type Field @table {
+  user: User!
+  name: String!
+  sizeAcres: Float!
+  locationDescription: String!
+  createdAt: Timestamp!
+  soilType: String
+}
+
+type CropType @table {
+  user: User!
+  name: String!
+  expectedGrowthDurationDays: Int!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type CropInstance @table {
+  user: User!
+  field: Field!
+  cropType: CropType!
+  plantingDate: Date!
+  expectedHarvestDate: Date!
+  status: String!
+  createdAt: Timestamp!
+  actualHarvestDate: Date
+  yieldQuantity: Float
+  yieldUnit: String
+}
+
+type Equipment @table {
+  user: User!
+  name: String!
+  type: String!
+  purchaseDate: Date!
+  createdAt: Timestamp!
+  lastMaintenanceDate: Date
+  nextMaintenanceDate: Date
+  status: String
+}
+
+type Task @table {
+  user: User!
+  field: Field
+  equipment: Equipment
+  description: String!
+  dueDate: Date!
+  status: String!
+  priority: String!
+  createdAt: Timestamp!
+  assignedTo: String
+  completedDate: Date
+  notes: String
+}

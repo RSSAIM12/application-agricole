@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conseiller Agricole Intelligent</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, select { padding: 8px; width: 250px; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        #resultats { margin-top: 20px; padding: 15px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>🌾 Conseiller Agricole Intelligent</h1>
+    <p>Entrez les détails de votre culture pour recevoir des conseils personnalisés.</p>
+
+    <form id="predictionForm">
+        <div class="form-group">
+            <label for="culture">Culture :</label>
+            <select id="culture" name="culture" required>
+                <option value="">--Choisissez--</option>
+                <option value="blé">Blé</option>
+                <option value="maïs">Maïs</option>
+                <option value="orge">Orge</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="surface">Surface (hectares) :</label>
+            <input type="number" id="surface" name="surface" step="0.1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="type_sol">Type de sol :</label>
+            <select id="type_sol" name="type_sol" required>
+                <option value="">--Choisissez--</option>
+                <option value="argileux">Argileux</option>
+                <option value="sableux">Sableux</option>
+                <option value="limoneux">Limoneux</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ville">Ville :</label>
+            <select id="ville" name="ville" required>
+                <option value="">--Choisissez--</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Rabat">Rabat</option>
+                <!-- Ajoute d'autres villes -->
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="date_semis">Date de semis prévue :</label>
+            <input type="date" id="date_semis" name="date_semis" required>
+        </div>
+
+        <div class="form-group">
+            <label for="irrigation">Type d'irrigation :</label>
+            <select id="irrigation" name="irrigation" required>
+                <option value="">--Choisissez--</option>
+                <option value="aucune">Aucune</option>
+                <option value="goutte-à-goutte">Goutte-à-goutte</option>
+                <option value="aspersion">Aspersion</option>
+            </select>
+        </div>
+
+        <button type="submit">Calculer les conseils</button>
+    </form>
+
+    <div id="resultats" style="display:none;">
+        <h2>Résultats & Conseils</h2>
+        <p><strong>NDVI Prédit :</strong> <span id="ndviValue"></span></p>
+        <h3>Conseils :</h3>
+        <ul id="listeConseils"></ul>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupération des données du formulaire
+            const formData = {
+                culture: document.getElementById('culture').value,
+                surface: document.getElementById('surface').value,
+                type_sol: document.getElementById('type_sol').value,
+                ville: document.getElementById('ville').value,
+                date_semis: document.getElementById('date_semis').value,
+                irrigation: document.getElementById('irrigation').value
+            };
+
+            // Appel à l'API Flask
+            fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    document.getElementById('ndviValue').textContent = data.ndvi_predicted;
+                    const listeConseils = document.getElementById('listeConseils');
+                    listeConseils.innerHTML = ''; // Vide la liste
+                    data.conseils.forEach(conseil => {
+                        const li = document.createElement('li');
+                        li.textContent = conseil;
+                        listeConseils.appendChild(li);
+                    });
+                    document.getElementById('resultats').style.display = 'block';
+                } else {
+                    alert('Erreur : ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue.');
+            });
+        });
+    </script>
+</body>
+</html>

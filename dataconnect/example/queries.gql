@@ -1,0 +1,31 @@
+mutation AddNewEquipment($userId: UUID!, $name: String!, $purchaseDate: Date!, $type: String!) @auth(level: USER) {
+  equipment_insert(data: {userId: $userId, name: $name, purchaseDate: $purchaseDate, type: $type})
+}
+
+query GetCropInstancesForField($fieldId: UUID!) @auth(level: USER) {
+  cropInstances(where: {fieldId: {eq: $fieldId}}) {
+    id
+    cropType {
+      name
+    }
+    plantingDate
+    expectedHarvestDate
+    actualHarvestDate
+    yieldQuantity
+    yieldUnit
+  }
+}
+
+mutation UpdateTaskStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  task_update(key: {id: $id}, data: {status: $status})
+}
+
+query ListFields @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  fields {
+    id
+    name
+    locationDescription
+    sizeAcres
+    soilType
+  }
+}
